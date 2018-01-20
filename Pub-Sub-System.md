@@ -5,7 +5,7 @@ func onConnect() {
     /**
         Subscribe to the channel (can be any channels you want)
     */
-    let channel = webSocket.subscribe(channelName: "any-channel-name")
+    let channel = webSocket.subscribe("any-channel-name")
 
     /**
         Listen on messages in that channel
@@ -36,7 +36,7 @@ func onError(error: Error) {
 also you can chain everything in one expression
 ```swift
 func onConnect() {
-    let channel = webSocket.subscribe(channelName: "any-channel-name").watch { (data) in
+    let channel = webSocket.subscribe("any-channel-name").watch { (data) in
         // execute code when receive any messages on the channel
     }.publish(data: "any-data-you-want")
 }
@@ -51,7 +51,7 @@ func onError(error: Error) {
 ```
 in case if you want to get the channel from the socket (must be subscribed before) you can use `getChannel` method
 ```swift
-webSocket.getChannel(byName: 'channel-name')
+webSocket.getChannel(by: 'channel-name')
 
 /**
     You can get an array of all subscribed channels
