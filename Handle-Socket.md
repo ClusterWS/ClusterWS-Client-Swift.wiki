@@ -34,7 +34,7 @@ webSocket.delegate = self
 To send message to the server you should use `send` method:
 ```swift
 /**
-    event name: String - can be any string you wish (client must listen on this event name)
+    event: String - can be any string you wish (client must listen on this event name)
     data: Any - is what you want to send to the client
 */
 webSocket.send(event: "my-event-name", data: "any-data-you-want")
