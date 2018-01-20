@@ -10,17 +10,17 @@ pod 'ClusterWS-Client-Swift'
 ## Configuration
 To connect to the server use `ClusterWS` instance: 
 ```swift
-let webSocket = ClusterWS(url: "host", port: portNumber)
+let webSocket = ClusterWS(url: "ws://localhost:80")
 webSocket.delegate = self
 webSocket.connect()
 ```
 ## Optional configurations
 ```swift
 /**
-    autoReconnect: '{boolean} allow to auto-reconnect to the server on lost connection (default false)',
-    reconnectionIntervalMin: '{number} how often it will try to reconnect in seconds (default 1.0)',
-    reconnectionIntervalMax: '{number} how often it will try to reconnect in seconds (default 5.0)',
-    reconnectionAttempts: '{number} how many attempts, 0 means without limit (default 0)'
+    autoReconnect: Bool - allow to auto-reconnect to the server on lost connection (default false),
+    reconnectionIntervalMin: Double - how often it will try to reconnect in seconds (default 1.0),
+    reconnectionIntervalMax: Double - how often it will try to reconnect in seconds (default 5.0),
+    reconnectionAttempts: Int - how many attempts, 0 means without limit (default 0)
 */
 webSocket.setReconnection(autoReconnect: true, reconnectionIntervalMin: 1.0, reconnectionIntervalMax: 5.0, reconnectionAttempts: 0)
 ```
