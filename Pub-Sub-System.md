@@ -1,33 +1,53 @@
 ClusterWS Pub/Sub system is the only way to communicate between different clients `client` <-> `client` communication.
 In this documentation we will show the only functionality of Pub/Sub system for more examples of `client` <-> `client` communication check ***Client to Client Communication*** guide.
 ```swift
-/**
-    channel name: string - can be any string you wish
-*/
-let channel = webSocket.subscribe(channelName: "channel name")
+func onConnect() {
+    /**
+        Subscribe to the channel (can be any channels you want)
+    */
+    let channel = webSocket.subscribe(channelName: "any-channel-name")
 
-/**
-    data: any - is what you get when you or some one else publish to the channel
-*/
-channel.watch { (data) in
-    // in here you can write any logic
+    /**
+        Listen on messages in that channel
+    */
+    channel.watch { (data) in
+        // execute code when receive any messages on the channel
+    }
+
+    /**
+        Publish any message you want
+    */
+    channel.publish(data: "some data")
+
+    /**
+        Unsubscribe from the channel
+    */
+    channel.unsubscribe()
 }
-
-/**
-    data: any - is what you want to publish to the channel (everyone who is subscribe will get it)
-*/
-channel.publish(data: "some data")
-
-/**
-    This method is used to unsubscribe from the channel
-*/
-channel.unsubscribe()
+    
+func onDisconnect(code: Int?, reason: String?) {
+        
+}
+    
+func onError(error: Error) {
+        
+}
 ```
 also you can chain everything in one expression
 ```swift
-let channel = webSocket.subscribe(channelName: "channel").watch { (data) in
-    // in here you can write any logic
-}.publish(data: "some data")
+func onConnect() {
+    let channel = webSocket.subscribe(channelName: "any-channel-name").watch { (data) in
+        // Execute code when receive any messages on the channel
+    }.publish(data: "any-data-you-want")
+}
+
+func onDisconnect(code: Int?, reason: String?) {
+        
+}
+    
+func onError(error: Error) {
+        
+}
 ```
 in case if you want to get the channel from the socket (must be subscribed before) you can use `getChannel` method
 ```swift
