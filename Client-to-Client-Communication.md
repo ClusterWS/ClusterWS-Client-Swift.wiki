@@ -5,7 +5,7 @@ func onConnect() {
     /**
         Subscribe to the channel (can be any channels you want)
     */
-    let channel = webSocket.subscribe(channelName: "any-channel-name")
+    let channel = webSocket.subscribe("any-channel-name")
 
     /**
         Listen on messages in that channel
@@ -68,7 +68,7 @@ Then you can use second method to send message to the client from another client
 // Client which receives message
 // note that 'xyz' should be unique id for each user
 func onConnect() {
-    webSocket.subscribe(channelName: "xyz").watch { (data) in
+    webSocket.subscribe("xyz").watch { (data) in
         print(data)
     }
 }
