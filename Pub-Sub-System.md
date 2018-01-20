@@ -37,7 +37,7 @@ also you can chain everything in one expression
 ```swift
 func onConnect() {
     let channel = webSocket.subscribe(channelName: "any-channel-name").watch { (data) in
-        // Execute code when receive any messages on the channel
+        // execute code when receive any messages on the channel
     }.publish(data: "any-data-you-want")
 }
 
