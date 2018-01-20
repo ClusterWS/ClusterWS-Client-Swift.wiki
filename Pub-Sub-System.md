@@ -17,7 +17,7 @@ func onConnect() {
     /**
         Publish any message you want
     */
-    channel.publish(data: "some data")
+    channel.publish(data: "any-data-you-want")
 
     /**
         Unsubscribe from the channel
@@ -51,7 +51,7 @@ func onError(error: Error) {
 ```
 in case if you want to get the channel from the socket (must be subscribed before) you can use `getChannel` method
 ```swift
-webSocket.getChannel(byName: 'channel name')
+webSocket.getChannel(byName: 'channel-name')
 
 /**
     You can get an array of all subscribed channels
