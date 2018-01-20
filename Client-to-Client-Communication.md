@@ -5,7 +5,7 @@ func onConnect() {
     /**
         Subscribe to the channel (can be any channels you want)
     */
-    let channel = webSocket.subscribe(channelName: "channel name")
+    let channel = webSocket.subscribe(channelName: "any-channel-name")
 
     /**
         Listen on messages in that channel
@@ -17,7 +17,7 @@ func onConnect() {
     /**
         Publish any message you want
     */
-    channel.publish(data: "some data")
+    channel.publish(data: "any-data-you-want")
 
     /**
         Unsubscribe from the channel
@@ -37,7 +37,7 @@ func onError(error: Error) {
 ```swift
 // Client
 func onConnect() {
-    webSocket.send(event: "event-name", data: "any data")
+    webSocket.send(event: "event-name", data: "any-data")
 }
 
 func onDisconnect(code: Int?, reason: String?) {
@@ -52,7 +52,7 @@ func onError(error: Error) {
 // Server
 wss.on('connection', (socket) => {
    socket.on('event-name', (message) => {
-       wss.publish('any channel you want to publish', message)
+       wss.publish('any-channel-you-want', message)
    })
 })
 ```
