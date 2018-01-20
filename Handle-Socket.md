@@ -6,11 +6,11 @@ ClusterWS Swift Client provides an easy interface to communicate with ClusterWS 
 To listen on events which are send from server you should use `on` method:
 ```swift
 /**
-    event name: string - can be any string you wish
-    data: any - is what you send from the client
+    event: String - can be any string you wish
+    data: Any - is what you send from the client
 */
-webSocket.on(event: "myevent") { (data) in
-    // in here you can write any logic
+webSocket.on(event: "my-event-name") { (data) in
+    // your code to execute on event   
 }
 ```
 ClusterWS delegate methods
