@@ -15,13 +15,13 @@ webSocket.on(event: "my-event-name") { (data) in
 ```
 ClusterWS delegate methods
 ```swift
-//called when WebSocket become open / connected
+// called when WebSocket become open / connected
 func onConnect() {}
 
-//called on WebSocket disconnect / close event
+// called on WebSocket disconnect / close event
 func onDisconnect(code: Int?, reason: String?) {}
 
-//called when WebSocket is error out
+// called when WebSocket is error out
 func onError(error: Error) {}
 ```
 
@@ -34,10 +34,10 @@ webSocket.delegate = self
 To send message to the server you should use `send` method:
 ```swift
 /**
-    event name: string - can be any string you wish (client must listen on this event name)
-    data: any - is what you want to send to the client
+    event name: String - can be any string you wish (client must listen on this event name)
+    data: Any - is what you want to send to the client
 */
-webSocket.send(event: "myevent", data: data)
+webSocket.send(event: "my-event-name", data: "any-data-you-want")
 ```
 
 *Try to do not send events which starts with `#` or reserved `disconnect`, `connection`, `error` events.*
