@@ -1,4 +1,4 @@
-ClusterWS Swift Client provides an easy interface to handling errors.
+ClusterWS Swift Client provides an easy interface to handle errors.
 
 ### Handling errors
 To handle errors you have to listen delegate method `onError`:
