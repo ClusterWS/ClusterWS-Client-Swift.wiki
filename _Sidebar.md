@@ -9,3 +9,5 @@
 **4. [[Pub/Sub System]]**
 
 **5. [[Client to Client Communication]]**
+
+**6. [[Error Handling]]**
