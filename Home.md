@@ -14,3 +14,4 @@ Please follow all changes in [Releases](https://github.com/ClusterWS/ClusterWS-C
 2. [[Handle Socket]]
 3. [[Pub/Sub System]]
 4. [[Client to Client Communication]]
+5. [[Error Handling]]
