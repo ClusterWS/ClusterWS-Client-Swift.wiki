@@ -5,7 +5,7 @@ ClusterWS-Client-Swift is compatible with
 your Podfile:
 
 ```ruby
-pod 'ClusterWS-Client-Swift', '~> 3.0.1'
+pod 'ClusterWS-Client-Swift', '~> 3.0.2'
 ```
 ## Configuration
 To connect to the server use `ClusterWS` instance: 
